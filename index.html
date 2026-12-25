@@ -3,76 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Расписание</title>
+<title>Расписание 7И</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   html, body { width: 100%; background: transparent; overflow: hidden; }
   .w {
     width: 100%;
-    background: linear-gradient(135deg, rgba(24, 90, 157, 0.88), rgba(56, 151, 211, 0.82));
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 16px;
-    padding: 10px 12px;
+    background: linear-gradient(145deg, rgba(16, 26, 48, 0.94), rgba(26, 46, 82, 0.90));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 12px 15px;
     color: #fff;
-    display: flex; flex-direction: column; gap: 6px;
+    display: flex; flex-direction: column; gap: 8px;
   }
   .top { display: flex; justify-content: space-between; align-items: center; }
-  .day { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.9; }
-  .badge { font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.22); padding: 2px 7px; border-radius: 8px; margin-right: 26px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .lesson { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .room { font-size: 11px; font-weight: 600; background: rgba(0,0,0,0.25); padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
-  .time { display: flex; justify-content: space-between; font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
-  .bar { width: 100%; height: 5px; background: rgba(255,255,255,0.25); border-radius: 3px; overflow: hidden; }
-  .fill { height: 100%; width: 0%; background: #fff; }
-  .next { display: flex; justify-content: space-between; font-size: 11.5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; opacity: 0.95; }
-  .next-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 76%; }
+  .day-wrap { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #38e8b0; box-shadow: 0 0 6px #38e8b0; }
+  .day { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #b8c7e0; }
+  .time-top { font-size: 11px; font-weight: 600; color: #b8c7e0; margin-right: 26px; }
+  .mid { display: flex; flex-direction: column; gap: 4px; }
+  .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lesson { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .room { font-size: 12px; font-weight: 500; color: #c7d6ed; flex-shrink: 0; }
+  .row2 { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .label-left { color: #9eb0cc; }
+  .val-right { color: #38e8b0; font-weight: 700; }
+  .bar { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; overflow: hidden; margin: 2px 0; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38e8b0, #4fa3ff); border-radius: 4px; }
+  .bot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding-top: 2px; }
+  .next-left { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; color: #9eb0cc; }
+  .next-left b { color: #ffffff; font-weight: 600; margin-left: 4px; }
+  .next-time { color: #9eb0cc; font-weight: 600; flex-shrink: 0; }
 </style>
 </head>
 <body>
 <div class="w">
   <div class="top">
-    <div class="day" id="d">День</div>
-    <div class="badge" id="b">--:--</div>
+    <div class="day-wrap"><span class="dot"></span><span class="day" id="d">ДЕНЬ</span></div>
+    <div class="time-top" id="tt">--:-- - --:--</div>
   </div>
-  <div>
-    <div class="row">
+  <div class="mid">
+    <div class="row1">
       <div class="lesson" id="l">—</div>
-      <div class="room" id="r" style="display:none"></div>
+      <div class="room" id="r"></div>
     </div>
-    <div class="time"><span id="tr"></span><span id="tl"></span></div>
+    <div class="row2">
+      <span class="label-left" id="ll">До звонка</span>
+      <span class="val-right" id="vr"></span>
+    </div>
   </div>
   <div class="bar"><div class="fill" id="f"></div></div>
-  <div class="next"><span class="next-name" id="nn">Далее: —</span><span id="nr"></span></div>
+  <div class="bot">
+    <div class="next-left" id="nl">Далее <b>—</b></div>
+    <div class="next-time" id="nt"></div>
+  </div>
 </div>
 <script>
   const bells = [
-    { n: 1, s: "08:30", e: "09:15" },
-    { n: 2, s: "09:25", e: "10:10" },
-    { n: 3, s: "10:30", e: "11:15" },
-    { n: 4, s: "11:35", e: "12:20" },
-    { n: 5, s: "12:30", e: "13:15" },
-    { n: 6, s: "13:25", e: "14:10" },
-    { n: 7, s: "14:20", e: "15:05" }
+    { n: 1, s: "08:30", e: "09:10" },
+    { n: 2, s: "09:30", e: "10:10" },
+    { n: 3, s: "10:30", e: "11:10" },
+    { n: 4, s: "11:20", e: "12:00" },
+    { n: 5, s: "12:20", e: "13:00" },
+    { n: 6, s: "13:20", e: "14:00" },
+    { n: 7, s: "14:10", e: "14:50" }
   ];
   const sch = {
-    1: [{n:"Разговоры о важном",r:"204"},{n:"Алгебра",r:"305"},{n:"Русский язык",r:"210"},{n:"История",r:"112"},{n:"Физика",r:"308"},{n:"Английский язык",r:"215"}],
-    2: [{n:"Геометрия",r:"305"},{n:"Литература",r:"210"},{n:"География",r:"316"},{n:"Биология",r:"302"},{n:"Физкультура",r:"Спортзал"},{n:"Информатика",r:"401"}],
-    3: [{n:"Русский язык",r:"210"},{n:"Алгебра",r:"305"},{n:"Химия",r:"304"},{n:"Обществознание",r:"112"},{n:"Английский язык",r:"215"},{n:"ОБЗР",r:"105"}],
-    4: [{n:"История",r:"112"},{n:"Геометрия",r:"305"},{n:"Физика",r:"308"},{n:"География",r:"316"},{n:"Литература",r:"210"},{n:"Физкультура",r:"Спортзал"}],
-    5: [{n:"Алгебра",r:"305"},{n:"Русский язык",r:"210"},{n:"Биология",r:"302"},{n:"Химия",r:"304"},{n:"Английский язык",r:"215"},{n:"Труд",r:"102"}]
+    1: [
+      {n:"РОВ 7И",r:"216"},{n:"География",r:"1.15"},{n:"Русский язык",r:"118"},
+      {n:"Информатика",r:"000"},{n:"Труд (технология)",r:"125"},{n:"Литература",r:"118"},{n:"Музыка",r:"228"}
+    ],
+    2: [
+      {n:"Геометрия",r:"216"},{n:"Физика",r:"316"},{n:"Алгебра",r:"216"},
+      {n:"Биология",r:"314"},{n:"Читательская грамотность",r:"118"},{n:"Русский язык",r:"118"},{n:"Английский язык",r:"121"}
+    ],
+    3: [
+      {n:"История",r:"222"},{n:"Физкультура",r:"000"},{n:"Литература",r:"118"},
+      {n:"Английский язык",r:"121"},{n:"Русский язык",r:"118"},{n:"Геометрия",r:"216"},{n:"Вероятность и статистика",r:"216"}
+    ],
+    4: [
+      {n:"ИЗО",r:"125"},{n:"История",r:"222"},{n:"Алгебра",r:"216"},
+      {n:"Физика",r:"316"},{n:"Функциональная грамотность",r:"216"},{n:"Физкультура",r:"000"},{n:"РМГ 7И",r:"216"}
+    ],
+    5: [
+      {n:"Труд (технология)",r:"125"},{n:"Алгебра",r:"216"},{n:"Русский язык",r:"118"},
+      {n:"История",r:"222"},{n:"Английский язык",r:"121"},{n:"География",r:"1.15"}
+    ]
   };
-  const days = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+  const days = ["ВОСКРЕСЕНЬЕ","ПОНЕДЕЛЬНИК","ВТОРНИК","СРЕДА","ЧЕТВЕРГ","ПЯТНИЦА","СУББОТА"];
   const m = t => { const [h,x] = t.split(":").map(Number); return h*60+x; };
+  const minWord = n => (n%10===1 && n%100!==11) ? "минута" : ([2,3,4].includes(n%10) && ![12,13,14].includes(n%100)) ? "минуты" : "минут";
+
   function upd() {
     const now = new Date(), day = now.getDay(), cur = now.getHours()*60+now.getMinutes();
     document.getElementById("d").textContent = days[day];
-    document.getElementById("b").textContent = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
-    const ls = sch[day], rb = document.getElementById("r");
+    const ls = sch[day];
     if (!ls) {
-      document.getElementById("l").textContent = "Выходной"; rb.style.display = "none";
-      document.getElementById("tr").textContent = ""; document.getElementById("tl").textContent = "Уроков нет";
-      document.getElementById("f").style.width = "0%"; document.getElementById("nn").textContent = "Отдых"; document.getElementById("nr").textContent = "";
+      document.getElementById("tt").textContent = "Выходной";
+      document.getElementById("l").textContent = "Уроков нет";
+      document.getElementById("r").textContent = "";
+      document.getElementById("ll").textContent = "Статус";
+      document.getElementById("vr").textContent = "Отдых";
+      document.getElementById("f").style.width = "0%";
+      document.getElementById("nl").innerHTML = "Хороших выходных!";
+      document.getElementById("nt").textContent = "";
       return;
     }
     let st = "after", idx = -1;
@@ -82,27 +116,39 @@
       if (cur < m(bells[i].e)) { st = "lesson"; idx = i; break; }
     }
     if (st === "lesson") {
-      const l = ls[idx], b = bells[idx], s = m(b.s), e = m(b.e);
-      document.getElementById("l").textContent = `${b.n}. ${l.n}`;
-      rb.style.display = "inline-block"; rb.textContent = `каб. ${l.r}`;
-      document.getElementById("tr").textContent = `${b.s}–${b.e}`;
-      document.getElementById("tl").textContent = `ост. ${e-cur} мин`;
+      const l = ls[idx], b = bells[idx], s = m(b.s), e = m(b.e), left = e - cur;
+      document.getElementById("tt").textContent = `${b.s} - ${b.e}`;
+      document.getElementById("l").textContent = l.n;
+      document.getElementById("r").textContent = `Кабинет ${l.r}`;
+      document.getElementById("ll").textContent = "До звонка";
+      document.getElementById("vr").textContent = `${left} ${minWord(left)}`;
       document.getElementById("f").style.width = Math.min(100,Math.max(0,((cur-s)/(e-s))*100))+"%";
-      document.getElementById("nn").textContent = ls[idx+1] ? `Далее: ${ls[idx+1].n}` : "Далее: домой";
-      document.getElementById("nr").textContent = ls[idx+1] ? `каб. ${ls[idx+1].r}` : "";
+      if (ls[idx+1] && bells[idx+1]) {
+        document.getElementById("nl").innerHTML = `Далее <b>${ls[idx+1].n}</b>`;
+        document.getElementById("nt").textContent = bells[idx+1].s;
+      } else {
+        document.getElementById("nl").innerHTML = `Далее <b>Домой</b>`;
+        document.getElementById("nt").textContent = b.e;
+      }
     } else if (st === "break" || st === "before") {
-      const nl = ls[idx], nb = bells[idx], pe = st==="break"?m(bells[idx-1].e):m(nb.s)-30, ns = m(nb.s);
+      const nl = ls[idx], nb = bells[idx], pe = st==="break"?m(bells[idx-1].e):m(nb.s)-30, ns = m(nb.s), left = ns - cur;
+      document.getElementById("tt").textContent = st==="break" ? `${bells[idx-1].e} - ${nb.s}` : `До ${nb.s}`;
       document.getElementById("l").textContent = st==="break" ? "Перемена" : "До уроков";
-      rb.style.display = "none";
-      document.getElementById("tr").textContent = `в ${nb.s}`;
-      document.getElementById("tl").textContent = `через ${ns-cur} мин`;
+      document.getElementById("r").textContent = `Кабинет ${nl.r}`;
+      document.getElementById("ll").textContent = "До звонка";
+      document.getElementById("vr").textContent = `${left} ${minWord(left)}`;
       document.getElementById("f").style.width = st==="break" ? Math.min(100,Math.max(0,((cur-pe)/(ns-pe))*100))+"%" : "0%";
-      document.getElementById("nn").textContent = `Далее: ${nl.n}`;
-      document.getElementById("nr").textContent = `каб. ${nl.r}`;
+      document.getElementById("nl").innerHTML = `Далее <b>${nl.n}</b>`;
+      document.getElementById("nt").textContent = nb.s;
     } else {
-      document.getElementById("l").textContent = "Уроки окончены"; rb.style.display = "none";
-      document.getElementById("tr").textContent = ""; document.getElementById("tl").textContent = "Можно домой";
-      document.getElementById("f").style.width = "100%"; document.getElementById("nn").textContent = "На сегодня всё"; document.getElementById("nr").textContent = "";
+      document.getElementById("tt").textContent = "Завершено";
+      document.getElementById("l").textContent = "Уроки окончены";
+      document.getElementById("r").textContent = "";
+      document.getElementById("ll").textContent = "Статус";
+      document.getElementById("vr").textContent = "Можно домой";
+      document.getElementById("f").style.width = "100%";
+      document.getElementById("nl").innerHTML = "На сегодня всё";
+      document.getElementById("nt").textContent = "";
     }
   }
   upd(); setInterval(upd, 15000);
