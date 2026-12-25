@@ -6,15 +6,14 @@
 <title>Расписание 7И</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  html, body { width: 100%; background: transparent; overflow: hidden; }
+  html, body { width: 100%; height: 100%; background: #121c33; overflow: hidden; }
   .w {
     width: 100%;
-    background: linear-gradient(145deg, rgba(16, 26, 48, 0.94), rgba(26, 46, 82, 0.90));
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 20px;
+    height: 100vh;
+    background: linear-gradient(145deg, #101a30, #1a2e52);
     padding: 12px 15px;
     color: #fff;
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
   .top { display: flex; justify-content: space-between; align-items: center; }
   .day-wrap { display: flex; align-items: center; gap: 6px; }
@@ -28,9 +27,9 @@
   .row2 { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
   .label-left { color: #9eb0cc; }
   .val-right { color: #38e8b0; font-weight: 700; }
-  .bar { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; overflow: hidden; margin: 2px 0; }
+  .bar { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; overflow: hidden; }
   .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38e8b0, #4fa3ff); border-radius: 4px; }
-  .bot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding-top: 2px; }
+  .bot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
   .next-left { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; color: #9eb0cc; }
   .next-left b { color: #ffffff; font-weight: 600; margin-left: 4px; }
   .next-time { color: #9eb0cc; font-weight: 600; flex-shrink: 0; }
