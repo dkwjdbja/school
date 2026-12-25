@@ -2,36 +2,44 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Расписание 7И</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  html, body { width: 100%; height: 100%; background: #121c33; overflow: hidden; }
-  .w {
+  html, body {
     width: 100%;
-    height: 100vh;
+    height: 100%;
+    background: #101a30;
+    overflow: hidden;
+  }
+  .w {
+    width: 100vw;
+    height: 62vw;
+    max-height: 100vh;
     background: linear-gradient(145deg, #101a30, #1a2e52);
-    padding: 12px 15px;
+    padding: 4vw 5vw;
     color: #fff;
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .top { display: flex; justify-content: space-between; align-items: center; }
-  .day-wrap { display: flex; align-items: center; gap: 6px; }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: #38e8b0; box-shadow: 0 0 6px #38e8b0; }
-  .day { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #b8c7e0; }
-  .time-top { font-size: 11px; font-weight: 600; color: #b8c7e0; margin-right: 26px; }
-  .mid { display: flex; flex-direction: column; gap: 4px; }
-  .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .lesson { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .room { font-size: 12px; font-weight: 500; color: #c7d6ed; flex-shrink: 0; }
-  .row2 { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .day-wrap { display: flex; align-items: center; gap: 2vw; }
+  .dot { width: 2vw; height: 2vw; border-radius: 50%; background: #38e8b0; box-shadow: 0 0 6px #38e8b0; }
+  .day { font-size: 3.3vw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #b8c7e0; }
+  .time-top { font-size: 3.3vw; font-weight: 600; color: #b8c7e0; margin-right: 7vw; }
+  .mid { display: flex; flex-direction: column; gap: 1.5vw; }
+  .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; }
+  .lesson { font-size: 6vw; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .room { font-size: 3.6vw; font-weight: 500; color: #c7d6ed; flex-shrink: 0; }
+  .row2 { display: flex; justify-content: space-between; align-items: center; font-size: 3.6vw; }
   .label-left { color: #9eb0cc; }
   .val-right { color: #38e8b0; font-weight: 700; }
-  .bar { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 4px; overflow: hidden; }
-  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38e8b0, #4fa3ff); border-radius: 4px; }
-  .bot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .bar { width: 100%; height: 1.3vw; background: rgba(255, 255, 255, 0.15); border-radius: 2vw; overflow: hidden; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38e8b0, #4fa3ff); border-radius: 2vw; }
+  .bot { display: flex; justify-content: space-between; align-items: center; font-size: 3.6vw; }
   .next-left { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; color: #9eb0cc; }
-  .next-left b { color: #ffffff; font-weight: 600; margin-left: 4px; }
+  .next-left b { color: #ffffff; font-weight: 600; margin-left: 1vw; }
   .next-time { color: #9eb0cc; font-weight: 600; flex-shrink: 0; }
 </style>
 </head>
